@@ -16,5 +16,6 @@
     "scheduling",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://www.blaze.ai/privacy-policy"
+  "privacyPolicyUrl": "https://www.blaze.ai/privacy-policy",
+  "license": "MIT"
 }

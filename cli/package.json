@@ -3,10 +3,26 @@
   "version": "0.1.0",
   "description": "Blaze AI from your terminal: draft, schedule and check your posts.",
   "type": "module",
-  "bin": { "blaze": "bin/blaze.js" },
-  "files": ["bin", "src"],
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test test/*.test.js" },
+  "bin": {
+    "blaze": "bin/blaze.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "homepage": "https://www.blaze.ai/mcp?utm_source=npm&utm_medium=directory&utm_campaign=blaze-cli",
-  "keywords": ["blaze", "marketing", "social media", "mcp", "cli"]
+  "keywords": [
+    "blaze",
+    "marketing",
+    "social media",
+    "mcp",
+    "cli"
+  ],
+  "license": "MIT"
 }
