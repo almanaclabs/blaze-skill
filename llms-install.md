@@ -29,4 +29,4 @@ Call `get_workspace`. It returns the user's business and connected accounts. If 
 
 ## Then
 
-Read `skills/blaze-marketing/SKILL.md` in this repository: it says how to plan, draft and schedule posts with Blaze, and that nothing is published without the user's OK.
+Read `plugins/blaze/skills/blaze-marketing/SKILL.md` in this repository: it says how to plan, draft and schedule posts with Blaze, and that nothing is published without the user's OK.

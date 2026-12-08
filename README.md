@@ -4,7 +4,7 @@ Just launched? Blaze AI writes your first posts in your brand and schedules them
 
 It holds:
 
-- `skills/blaze-marketing/SKILL.md`: how an assistant plans, drafts and schedules launch posts with Blaze
+- `plugins/blaze/`: the Claude Code plugin. Its skill, `skills/blaze-marketing/SKILL.md`, tells an assistant how to plan, draft and schedule launch posts with Blaze
 - the remote MCP server, `https://dfy.blaze.ai/mcp`, set up for each assistant below
 - `cli/`: `blaze`, a small command-line tool that signs in the same way and calls the same tools
 - `server.json`: the entry in the [official MCP Registry](https://registry.modelcontextprotocol.io) (`ai.blaze.dfy/blaze`)
