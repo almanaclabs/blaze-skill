@@ -11,7 +11,9 @@ const HELP = `Blaze AI from your terminal.
   blaze workspace                    Your business and connected accounts
   blaze draft <platform> <text>...   Make a draft (x, threads, bluesky, facebook,
                                      instagram, linkedin, google_business);
-                                     several texts make a thread
+                                     several texts make a thread; --image <id>
+                                     (repeatable) adds Blaze image ids to the
+                                     first part, which Instagram needs
   blaze posts                        Your drafts, scheduled and published posts
   blaze results                      Followers, views and how each post did
   blaze tools                        Every tool Blaze offers you
@@ -36,7 +38,7 @@ async function run(tool, args, workspace) {
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { workspace: { type: "string" }, help: { type: "boolean", short: "h" } }
+  options: { workspace: { type: "string" }, image: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } }
 });
 const [command, ...rest] = positionals;
 
@@ -56,7 +58,10 @@ try {
     case "draft": {
       const [platform, ...texts] = rest;
       if (!platform || texts.length === 0) throw new Error("Usage: blaze draft <platform> <text>...");
-      await run("create_post", { platform, parts: texts }, values.workspace);
+      const parts = values.image
+        ? [{ text: texts[0], image_ids: values.image.map(Number) }, ...texts.slice(1)]
+        : texts;
+      await run("create_post", { platform, parts }, values.workspace);
       break;
     }
     case "posts":

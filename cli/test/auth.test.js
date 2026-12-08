@@ -51,3 +51,15 @@ test("a sign-in saved for another server isn't used", async () => {
   process.env.BLAZE_URL = "https://other.example";
   assert.equal(await loadCredentials(), null);
 });
+
+test("commands refreshing at the same time spend each refresh token once", async () => {
+  blaze = await fakeBlaze({ expiresIn: 0 });
+  useFake(blaze);
+  await login({ open: browser });
+
+  const tokens = await Promise.all([accessToken(), accessToken(), accessToken()]);
+
+  assert.equal(tokens.length, 3);
+  const refreshes = blaze.seen.tokenRequests.filter((request) => request.grant_type === "refresh_token");
+  assert.equal(new Set(refreshes.map((request) => request.refresh_token)).size, refreshes.length);
+});

@@ -61,3 +61,10 @@ test("tools lists every tool by name", async () => {
   const { stdout } = await cli("tools");
   assert.equal(stdout.trim(), "get_workspace\tRead the business");
 });
+
+test("draft puts --image ids on the first part, for Instagram", async () => {
+  await signedIn();
+  await cli("draft", "instagram", "We launched", "--image", "12", "--image", "13");
+
+  assert.deepEqual(blaze.seen.mcp.at(-1).call.params.arguments.parts, [{ text: "We launched", image_ids: [12, 13] }]);
+});

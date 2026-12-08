@@ -2,7 +2,7 @@
 // a client registered dynamically, and the code caught on a loopback port.
 import { createHash, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, open as openFile, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -113,26 +113,59 @@ export async function login({ open }) {
   }
 }
 
+// Holds a lock file beside the credentials while `work` runs, so commands
+// started together refresh one at a time. A lock older than 30 seconds is
+// left from a command that died, and is taken over.
+async function withLock(work) {
+  const lock = `${credentialsPath()}.lock`;
+  await mkdir(dirname(lock), { recursive: true, mode: 0o700 });
+  for (;;) {
+    try {
+      await (await openFile(lock, "wx")).close();
+      break;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      const held = await stat(lock).catch(() => null);
+      if (held && Date.now() - held.mtimeMs > 30_000) await rm(lock, { force: true });
+      else await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  try {
+    return await work();
+  } finally {
+    await rm(lock, { force: true });
+  }
+}
+
+const fresh = (credentials) => credentials.expires_at > Date.now() + 60_000;
+
 // A fresh access token, refreshed when the saved one has expired or is about to.
 export async function accessToken() {
-  const credentials = await loadCredentials();
-  if (!credentials) throw new Error("Not signed in. Run: blaze login");
-  if (credentials.expires_at > Date.now() + 60_000) return credentials.access_token;
+  const saved = await loadCredentials();
+  if (!saved) throw new Error("Not signed in. Run: blaze login");
+  if (fresh(saved)) return saved.access_token;
 
-  const server = await metadata();
-  const tokens = await json(await fetch(server.token_endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "refresh_token",
-      refresh_token: credentials.refresh_token,
-      client_id: credentials.client_id,
-      resource: resource()
-    })
-  })).catch(() => {
-    throw new Error("Your Blaze sign-in has ended. Run: blaze login");
+  return withLock(async () => {
+    // Another command may have refreshed while this one waited.
+    const credentials = await loadCredentials();
+    if (!credentials) throw new Error("Not signed in. Run: blaze login");
+    if (credentials.refresh_token !== saved.refresh_token) return credentials.access_token;
+
+    const server = await metadata();
+    const tokens = await json(await fetch(server.token_endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: credentials.refresh_token,
+        client_id: credentials.client_id,
+        resource: resource()
+      })
+    })).catch(() => {
+      throw new Error("Your Blaze sign-in has ended. Run: blaze login");
+    });
+    const refreshed = tokenRecord({ refresh_token: credentials.refresh_token, ...tokens }, credentials.client_id);
+    await saveCredentials(refreshed);
+    return refreshed.access_token;
   });
-  const refreshed = tokenRecord({ refresh_token: credentials.refresh_token, ...tokens }, credentials.client_id);
-  await saveCredentials(refreshed);
-  return refreshed.access_token;
 }

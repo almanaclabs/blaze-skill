@@ -153,10 +153,14 @@ Warp opens Blaze's sign-in in your browser when the server starts.
 Not yet run against Blaze; its tests run against a stand-in server.
 
 ```bash
-npx blaze-ai-cli login
+npm install -g blaze-ai-cli
 ```
 
-Then `blaze draft x "We just launched"`, `blaze posts` or `blaze results`. `blaze` alone lists every command.
+```bash
+blaze login
+```
+
+Then `blaze draft x "We just launched"`, `blaze posts` or `blaze results`. `blaze` alone lists every command. To try it without installing, put `npx blaze-ai-cli` in place of `blaze`.
 
 ### Cline, Goose and others
 

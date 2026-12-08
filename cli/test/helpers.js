@@ -8,6 +8,7 @@ import { join } from "node:path";
 export async function fakeBlaze({ expiresIn = 3600 } = {}) {
   const seen = { registrations: [], tokenRequests: [], mcp: [], challenge: null };
   let issued = 0;
+  const spent = new Set();
 
   const server = createServer(async (request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
@@ -39,6 +40,12 @@ export async function fakeBlaze({ expiresIn = 3600 } = {}) {
       case "/oauth/token": {
         const params = Object.fromEntries(new URLSearchParams(body));
         seen.tokenRequests.push(params);
+        if (params.grant_type === "refresh_token") {
+          // Blaze rotates refresh tokens: each one works once.
+          if (spent.has(params.refresh_token)) return send(400, { error: "invalid_grant" });
+          spent.add(params.refresh_token);
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
         if (params.grant_type === "authorization_code") {
           const challenge = createHash("sha256").update(params.code_verifier).digest("base64url");
           if (challenge !== seen.challenge) return send(400, { error: "invalid_grant" });
