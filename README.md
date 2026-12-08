@@ -2,6 +2,8 @@
 
 Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and your Google listing. This repository connects Blaze to the assistant you already use.
 
+![Claude Code writes an X post in the brand's voice with Blaze and saves it as a draft](assets/demo.gif)
+
 It holds:
 
 - `plugins/blaze/`: the Claude Code plugin. Its skills, in `skills/`, tell an assistant how to do each job with Blaze:
