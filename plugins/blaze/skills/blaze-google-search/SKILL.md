@@ -23,6 +23,16 @@ Lead with the searches that bring the most visits and the suggestion most worth 
 - When the person has made a change live, call `update_search_suggestion` to move it to done, with `posted_url` when it was a new page. Done is final, and Blaze checks it later.
 - They can also pause a suggestion, dismiss it so Blaze stops pointing it out, or open it again.
 
+## Let Blaze change the website
+
+`get_websites` lists the connected websites: each one's setup, whether Blaze publishes Search changes there on its own, and the changes Blaze made, with which can still be undone. `update_website` takes the `website_id` and one `action`:
+
+- check_again after the person fixed the site's setup.
+- publish_on or publish_off for Blaze making the changes on its own, and pause or resume.
+- undo with a `change_id` to put a page back.
+
+publish_on and undo change the live site. Say what will change, and pass `member_approved: true` only once the person says yes in this conversation.
+
 ## Change what Blaze aims for
 
 `get_search_strategy` reads the topics and their searches, competitors, searches for the business's name, things it doesn't offer, and the visit goal. `update_search_strategy` changes them, all together or none, naming the version and line ids just read.

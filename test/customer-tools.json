@@ -1,5 +1,5 @@
 {
-  "source": "almanaclabs/blaze a64f4e74e: the tools Blaze offers a customer's own assistant, with their arguments",
+  "source": "almanaclabs/blaze 3d84d8369: the tools Blaze offers a customer's own assistant, with their arguments",
   "tools": {
     "add_media": [
       "alt_text",
@@ -93,6 +93,9 @@
     "get_growth_plan": [
       "workspace_slug"
     ],
+    "get_memories": [
+      "workspace_slug"
+    ],
     "get_performance": [
       "section",
       "workspace_slug"
@@ -119,6 +122,9 @@
       "workspace_slug"
     ],
     "get_settings": [
+      "workspace_slug"
+    ],
+    "get_websites": [
       "workspace_slug"
     ],
     "get_workspace": [
@@ -203,6 +209,11 @@
       "watch_topics",
       "workspace_slug"
     ],
+    "update_memories": [
+      "correct",
+      "forget",
+      "workspace_slug"
+    ],
     "update_posting_times": [
       "times",
       "workspace_slug"
@@ -224,6 +235,18 @@
       "posted_url",
       "state",
       "suggestion_id",
+      "workspace_slug"
+    ],
+    "update_website": [
+      "action",
+      "change_id",
+      "member_approved",
+      "website_id",
+      "workspace_slug"
+    ],
+    "update_workspace": [
+      "name",
+      "time_zone",
       "workspace_slug"
     ]
   }
