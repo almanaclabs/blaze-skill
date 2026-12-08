@@ -123,6 +123,22 @@ From [Zed's MCP docs](https://zed.dev/docs/ai/mcp). Open **Settings**, then **AI
 
 Zed asks you to sign in to Blaze when the server starts.
 
+### Kiro
+
+From [Kiro's MCP docs](https://kiro.dev/docs/mcp/). [Add Blaze to Kiro](https://kiro.dev/launch/mcp/add?name=blaze&config=%7B%22url%22%3A%22https%3A%2F%2Fdfy.blaze.ai%2Fmcp%22%7D), or put this in `~/.kiro/settings/mcp.json`:
+
+```json
+{ "mcpServers": { "blaze": { "url": "https://dfy.blaze.ai/mcp" } } }
+```
+
+### OpenCode
+
+From [OpenCode's MCP docs](https://opencode.ai/docs/mcp-servers/). Add this to `opencode.json`, then run `opencode mcp auth blaze` to sign in:
+
+```json
+{ "mcp": { "blaze": { "type": "remote", "url": "https://dfy.blaze.ai/mcp" } } }
+```
+
 ### JetBrains AI Assistant and Junie
 
 From [JetBrains' MCP docs](https://www.jetbrains.com/help/ai-assistant/mcp.html). In **Settings**, open **Tools**, **AI Assistant**, **Model Context Protocol (MCP)**, click **Add**, choose HTTP and paste:
