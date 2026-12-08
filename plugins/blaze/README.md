@@ -4,7 +4,14 @@ Just launched? Blaze AI writes your first posts in your brand and schedules them
 
 This plugin adds two things to your assistant:
 
-- the `blaze-marketing` skill, which tells it how to plan a launch, write each post as a draft for you to read, and schedule only the posts you approve;
+- seven skills that tell it how to do each job with Blaze, writing every post as a draft for you to read and scheduling only the posts you approve:
+  - `blaze-marketing`: plan, draft and schedule launch posts
+  - `blaze-weekly-review`: how the posts did, and next week's drafts
+  - `blaze-social-replies`: answers to comments on your posts, ready for you to post
+  - `blaze-brand-kit`: the voice, offers, photos and rules every post is written from
+  - `blaze-social-profiles`: handles and profile words for each platform
+  - `blaze-google-search`: how your site does on Google, and what to change
+  - `blaze-import-posts`: bring your posts over from Typefully or a spreadsheet
 - Blaze's remote MCP server, `https://dfy.blaze.ai/mcp`. It runs on Blaze's servers, so nothing is installed on your computer.
 
 There's no API key. The first time your assistant calls Blaze, you sign in to Blaze in your browser and approve the connection. The Free plan is free forever: [create an account](https://dfy.blaze.ai/signup?utm_source=claude-plugin-directory&utm_medium=directory&utm_campaign=blaze-skill).
