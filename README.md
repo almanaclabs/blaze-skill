@@ -14,7 +14,7 @@ It holds:
   - `blaze-import-posts`: bring your posts over from Typefully or a spreadsheet
 - the remote MCP server, `https://dfy.blaze.ai/mcp`, set up for each assistant below
 - `cli/`: `blaze`, a small command-line tool that signs in the same way and calls the same tools
-- `server.json`: the entry in the [official MCP Registry](https://registry.modelcontextprotocol.io) (`ai.blaze.dfy/blaze`)
+- the server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.blaze.dfy) as `ai.blaze.dfy/blaze`
 
 There's no API key. The first time your assistant calls Blaze, you sign in to Blaze in your browser and approve it. The Free plan is free forever. [Sign up](https://dfy.blaze.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=blaze-skill).
 
