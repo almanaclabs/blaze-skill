@@ -13,7 +13,11 @@ There's no API key. The first time your assistant calls Blaze, you sign in to Bl
 
 ## Install
 
+Each assistant below says how far its steps have been checked. **Tested** means we ran the steps against Blaze on the date shown and reached Blaze's sign-in. **From docs** means the steps follow the product's own MCP docs (linked) and haven't been run against Blaze yet. Tell us at support@blaze.ai if one doesn't work for you.
+
 ### Claude Code
+
+Tested Dec 8, 2026 with Claude Code 2.1.289: `claude mcp add` connects and shows the server as needing sign-in. The plugin passes `claude plugin validate`.
 
 ```bash
 claude plugin marketplace add almanaclabs/blaze-skill
@@ -29,17 +33,36 @@ That adds the skill and the MCP server. For the server alone:
 claude mcp add --transport http blaze https://dfy.blaze.ai/mcp
 ```
 
+Then run `/mcp`, pick `blaze` and sign in.
+
 ### Claude and ChatGPT
 
-Add **Blaze AI** from the [Claude connector directory](https://claude.ai/directory) or the [ChatGPT app directory](https://chatgpt.com/plugins/plugin_asdk_app_6b10b824a7088191b10cf9e6003aae16).
+Listed in each directory. Add **Blaze AI** from the [Claude connector directory](https://claude.ai/directory) or the [ChatGPT app directory](https://chatgpt.com/plugins/plugin_asdk_app_6b10b824a7088191b10cf9e6003aae16).
 
-### Gemini CLI
+### OpenAI Codex
+
+Tested Dec 8, 2026 with Codex CLI 0.171: `codex mcp add` registers with Blaze and opens Blaze's sign-in page.
 
 ```bash
-gemini extensions install https://github.com/almanaclabs/blaze-skill
+codex mcp add blaze --url https://dfy.blaze.ai/mcp
+```
+
+If the sign-in page doesn't open, or your sign-in expires:
+
+```bash
+codex mcp login blaze
+```
+
+The same server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.blaze]
+url = "https://dfy.blaze.ai/mcp"
 ```
 
 ### Cursor
+
+From [Cursor's MCP docs](https://cursor.com/docs/context/mcp). **Sign-in doesn't work yet.** When Cursor registers with Blaze it asks for three return addresses, one of them `cursor://`, and Blaze refuses that one, so Cursor stops before the sign-in page. Until Blaze accepts it, use another assistant on this page.
 
 [Add Blaze to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blaze&config=eyJ1cmwiOiJodHRwczovL2RmeS5ibGF6ZS5haS9tY3AifQ==), or put this in `~/.cursor/mcp.json`:
 
@@ -49,31 +72,85 @@ gemini extensions install https://github.com/almanaclabs/blaze-skill
 
 ### VS Code with GitHub Copilot
 
-[Add Blaze to VS Code](vscode:mcp/install?%7B%22name%22%3A%22blaze%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dfy.blaze.ai/mcp%22%7D), or put this in `.vscode/mcp.json`:
+From [VS Code's MCP docs](https://code.visualstudio.com/docs/copilot/customization/mcp-servers). VS Code registers with Blaze itself, then opens Blaze's sign-in when you start the server.
+
+[Add Blaze to VS Code](vscode:mcp/install?%7B%22name%22%3A%22blaze%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dfy.blaze.ai/mcp%22%7D), or put this in `.vscode/mcp.json` (for every project, run **MCP: Open User Configuration** instead):
 
 ```json
 { "servers": { "blaze": { "type": "http", "url": "https://dfy.blaze.ai/mcp" } } }
 ```
 
-### OpenAI Codex
+### Gemini CLI
+
+From [Gemini CLI's MCP docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md). Gemini CLI finds Blaze's sign-in and registers itself. It needs a browser on the same machine.
 
 ```bash
-codex mcp add blaze --url https://dfy.blaze.ai/mcp
+gemini extensions install https://github.com/almanaclabs/blaze-skill
 ```
 
+That adds the skill and the server. For the server alone:
+
 ```bash
-codex mcp login blaze
+gemini mcp add --transport http blaze https://dfy.blaze.ai/mcp
 ```
+
+If Gemini doesn't open the sign-in page, run `/mcp auth blaze`.
 
 ### Windsurf
 
-In `~/.codeium/windsurf/mcp_config.json`:
+From [Windsurf's MCP docs](https://docs.devin.ai/windsurf/plugins/cascade/mcp). Windsurf supports sign-in for remote servers; its docs don't say whether it registers itself, which Blaze needs. In Cascade, open the MCP menu and choose **Add Server**, or put this in `~/.codeium/windsurf/mcp_config.json`:
 
 ```json
 { "mcpServers": { "blaze": { "serverUrl": "https://dfy.blaze.ai/mcp" } } }
 ```
 
+### Zed
+
+From [Zed's MCP docs](https://zed.dev/docs/ai/mcp). Open **Settings**, then **AI**, **MCP Servers**, **Add Server**, **Add Remote Server**, or add this to Zed's `settings.json`:
+
+```json
+{ "context_servers": { "blaze": { "url": "https://dfy.blaze.ai/mcp" } } }
+```
+
+Zed asks you to sign in to Blaze when the server starts.
+
+### JetBrains AI Assistant and Junie
+
+From [JetBrains' MCP docs](https://www.jetbrains.com/help/ai-assistant/mcp.html). In **Settings**, open **Tools**, **AI Assistant**, **Model Context Protocol (MCP)**, click **Add**, choose HTTP and paste:
+
+```json
+{ "mcpServers": { "blaze": { "url": "https://dfy.blaze.ai/mcp" } } }
+```
+
+AI Assistant's docs don't mention sign-in for remote servers. If it doesn't show Blaze's sign-in, paste this instead, which signs in through your browser (needs Node.js):
+
+```json
+{ "mcpServers": { "blaze": { "command": "npx", "args": ["-y", "mcp-remote", "https://dfy.blaze.ai/mcp"] } } }
+```
+
+Junie, JetBrains' coding agent, reads the first snippet from `~/.junie/mcp/mcp.json`. Sign in with `/mcp`, then **Authorize** ([Junie's MCP docs](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html)).
+
+### Amp
+
+From [Amp's MCP docs](https://ampcode.com/docs/customize/mcp). Amp registers itself and opens Blaze's sign-in the next time it starts.
+
+```bash
+amp mcp add blaze https://dfy.blaze.ai/mcp
+```
+
+### Warp
+
+From [Warp's MCP docs](https://docs.warp.dev/agent-platform/capabilities/mcp). Open **Settings**, then **Agents**, **MCP servers**, click **+ Add** and paste:
+
+```json
+{ "blaze": { "url": "https://dfy.blaze.ai/mcp" } }
+```
+
+Warp opens Blaze's sign-in in your browser when the server starts.
+
 ### Terminal
+
+Not yet run against Blaze; its tests run against a stand-in server.
 
 ```bash
 npx blaze-ai-cli login
@@ -83,7 +160,7 @@ Then `blaze draft x "We just launched"`, `blaze posts` or `blaze results`. `blaz
 
 ### Cline, Goose and others
 
-Point the assistant at [llms-install.md](llms-install.md). Any client that speaks Streamable HTTP MCP with OAuth works with the server URL alone.
+From each product's docs. Point the assistant at [llms-install.md](llms-install.md). Any client that speaks Streamable HTTP MCP, registers itself and signs in through the browser works with the server URL alone.
 
 ## Try it
 
