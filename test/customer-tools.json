@@ -1,0 +1,230 @@
+{
+  "source": "almanaclabs/blaze a64f4e74e: the tools Blaze offers a customer's own assistant, with their arguments",
+  "tools": {
+    "add_media": [
+      "alt_text",
+      "creative_id",
+      "crop",
+      "file",
+      "found_photo_id",
+      "job_id",
+      "name",
+      "url",
+      "use",
+      "workspace_slug"
+    ],
+    "confirm_post": [
+      "id",
+      "link",
+      "member_approved",
+      "went_out",
+      "workspace_slug"
+    ],
+    "connect_account": [
+      "provider",
+      "workspace_slug"
+    ],
+    "create_post": [
+      "account_id",
+      "another",
+      "from_piece",
+      "kind",
+      "main_version",
+      "member_approved",
+      "notes",
+      "parts",
+      "platform",
+      "publish",
+      "settings",
+      "title",
+      "to",
+      "workspace_slug"
+    ],
+    "delete_post": [
+      "id",
+      "undo",
+      "workspace_slug"
+    ],
+    "draft_reply": [
+      "reply_id",
+      "text",
+      "workspace_slug"
+    ],
+    "edit_photo": [
+      "creative_id",
+      "instruction",
+      "shape",
+      "versions",
+      "workspace_slug"
+    ],
+    "edit_post": [
+      "account_id",
+      "accounts",
+      "add_accounts",
+      "based_on",
+      "changes",
+      "following",
+      "id",
+      "main",
+      "member_approved",
+      "notes",
+      "plan_for",
+      "platform",
+      "publish",
+      "ready_for_review",
+      "remove_accounts",
+      "title",
+      "uses",
+      "workspace_slug"
+    ],
+    "find_photos": [
+      "limit",
+      "query",
+      "shape",
+      "sources",
+      "workspace_slug"
+    ],
+    "get_brand_kit": [
+      "cursor",
+      "offer_id",
+      "section",
+      "workspace_slug"
+    ],
+    "get_growth_plan": [
+      "workspace_slug"
+    ],
+    "get_performance": [
+      "section",
+      "workspace_slug"
+    ],
+    "get_post": [
+      "id",
+      "workspace_slug"
+    ],
+    "get_posting_times": [
+      "account_ids",
+      "limit",
+      "workspace_slug"
+    ],
+    "get_profile_setup": [
+      "workspace_slug"
+    ],
+    "get_search": [
+      "limit",
+      "property_id",
+      "suggestion_id",
+      "workspace_slug"
+    ],
+    "get_search_strategy": [
+      "workspace_slug"
+    ],
+    "get_settings": [
+      "workspace_slug"
+    ],
+    "get_workspace": [
+      "workspace_slug"
+    ],
+    "import_posts": [
+      "accounts",
+      "api_key",
+      "confirm",
+      "import_id",
+      "rows",
+      "source",
+      "workspace_slug"
+    ],
+    "list_ideas": [
+      "workspace_slug"
+    ],
+    "list_posts": [
+      "query",
+      "status",
+      "workspace_slug"
+    ],
+    "list_replies": [
+      "open_only",
+      "workspace_slug"
+    ],
+    "list_todos": [
+      "hidden",
+      "workspace_slug"
+    ],
+    "make_graphic": [
+      "alt_text",
+      "from_creative_id",
+      "html",
+      "name",
+      "shape",
+      "workspace_slug"
+    ],
+    "make_video": [
+      "cancel_job_id",
+      "confirmed_credits",
+      "creative_id",
+      "motion",
+      "shape",
+      "workspace_slug"
+    ],
+    "mark_todos": [
+      "mark",
+      "unmark",
+      "workspace_slug"
+    ],
+    "unschedule_post": [
+      "id",
+      "workspace_slug"
+    ],
+    "update_brand_kit": [
+      "add_offer",
+      "add_rule",
+      "preferences",
+      "remove_media_id",
+      "remove_offer_id",
+      "style",
+      "update_offer",
+      "update_rules",
+      "voice",
+      "workspace_slug"
+    ],
+    "update_growth_plan": [
+      "action",
+      "member_approved",
+      "version",
+      "workspace_slug"
+    ],
+    "update_ideas": [
+      "add",
+      "dismiss",
+      "forget_strategies",
+      "strategies",
+      "unwatch_accounts",
+      "unwatch_topics",
+      "watch_accounts",
+      "watch_topics",
+      "workspace_slug"
+    ],
+    "update_posting_times": [
+      "times",
+      "workspace_slug"
+    ],
+    "update_profile_setup": [
+      "action",
+      "field",
+      "platforms",
+      "value",
+      "workspace_slug"
+    ],
+    "update_search_strategy": [
+      "changes",
+      "version",
+      "workspace_slug"
+    ],
+    "update_search_suggestion": [
+      "note",
+      "posted_url",
+      "state",
+      "suggestion_id",
+      "workspace_slug"
+    ]
+  }
+}
