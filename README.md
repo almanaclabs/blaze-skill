@@ -187,7 +187,17 @@ blaze login
 
 Then `blaze draft x "We just launched"`, `blaze posts` or `blaze results`. `blaze` alone lists every command. To try it without installing, put `npx blaze-ai-cli` in place of `blaze`.
 
-### Cline, Goose and others
+### Cline
+
+Partly tested Dec 8, 2026 with the Cline CLI 3.0.76. Told to use only [llms-install.md](llms-install.md), Cline wrote this to its MCP settings (`~/.cline/data/settings/mcp_settings.json`):
+
+```json
+{ "mcpServers": { "blaze": { "type": "streamableHttp", "url": "https://dfy.blaze.ai/mcp" } } }
+```
+
+Cline's own sign-in to Blaze hasn't been reached yet: the CLI's one-shot runs didn't connect to the server. In the VS Code extension, open **MCP Servers**, then **Remote Servers**, and add `https://dfy.blaze.ai/mcp` with Streamable HTTP.
+
+### Goose and others
 
 From each product's docs. Point the assistant at [llms-install.md](llms-install.md). Any client that speaks Streamable HTTP MCP, registers itself and signs in through the browser works with the server URL alone.
 
