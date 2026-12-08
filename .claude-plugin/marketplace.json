@@ -1,0 +1,14 @@
+{
+  "name": "blaze",
+  "owner": {
+    "name": "Blaze AI",
+    "email": "support@blaze.ai"
+  },
+  "plugins": [
+    {
+      "name": "blaze",
+      "source": "./",
+      "description": "Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and Google."
+    }
+  ]
+}

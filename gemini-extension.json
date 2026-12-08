@@ -1,0 +1,11 @@
+{
+  "name": "blaze-ai",
+  "version": "0.1.0",
+  "description": "Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and Google.",
+  "mcpServers": {
+    "blaze": {
+      "httpUrl": "https://dfy.blaze.ai/mcp"
+    }
+  },
+  "contextFileName": "skills/blaze-marketing/SKILL.md"
+}

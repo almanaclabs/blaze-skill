@@ -1,0 +1,20 @@
+{
+  "name": "blaze",
+  "version": "0.1.0",
+  "description": "Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and Google.",
+  "author": {
+    "name": "Blaze AI",
+    "email": "support@blaze.ai",
+    "url": "https://www.blaze.ai"
+  },
+  "homepage": "https://www.blaze.ai/mcp?utm_source=claude-code-plugin&utm_medium=directory&utm_campaign=blaze-skill",
+  "keywords": [
+    "marketing",
+    "social media",
+    "launch",
+    "posts",
+    "scheduling",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://www.blaze.ai/privacy-policy"
+}
