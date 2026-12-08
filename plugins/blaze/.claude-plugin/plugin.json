@@ -17,6 +17,10 @@
     "scheduling",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://www.blaze.ai/privacy-policy",
-  "license": "MIT"
+  "privacyPolicyUrl": "https://www.blaze.ai/privacy-policy?utm_source=claude-plugin-directory&utm_medium=directory&utm_campaign=blaze-skill",
+  "license": "MIT",
+  "repository": "https://github.com/almanaclabs/blaze-skill",
+  "documentationUrl": "https://www.blaze.ai/mcp?utm_source=claude-plugin-directory&utm_medium=directory&utm_campaign=blaze-skill",
+  "supportUrl": "https://help.blaze.ai/en/?utm_source=claude-plugin-directory&utm_medium=directory&utm_campaign=blaze-skill",
+  "termsOfServiceUrl": "https://www.blaze.ai/terms?utm_source=claude-plugin-directory&utm_medium=directory&utm_campaign=blaze-skill"
 }
