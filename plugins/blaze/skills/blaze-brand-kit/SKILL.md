@@ -28,6 +28,14 @@ Blaze AI (`https://dfy.blaze.ai/mcp`) writes every post from the business's Bran
 - `find_photos` finds the business's own photos by what they show.
 - `edit_photo` makes a cleaner version of one of their photos; the original stays.
 
+## What Blaze knows
+
+Blaze also remembers facts about the business, such as opening hours, and instructions the owner gave. `get_memories` lists them, each with where it came from. When one is wrong, `update_memories` corrects it in the person's words (`correct`, with each row's id and what is true instead) or forgets it (`forget`). Events can't be corrected, and safety instructions can be corrected but never forgotten.
+
+## Name and time zone
+
+`update_workspace` renames the business (`name`) or moves its `time_zone`, such as America/Chicago. Only an owner can move the time zone. Scheduled posts keep their moment.
+
 ## Good voice notes
 
 Describe how the business talks to its customers, with two or three of its real sentences as examples. A rule names what to avoid plainly, such as "never mention competitors by name".
