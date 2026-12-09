@@ -1,0 +1,17 @@
+{
+  "name": "blaze",
+  "owner": {
+    "name": "Blaze AI",
+    "email": "support@blaze.ai"
+  },
+  "metadata": {
+    "description": "Blaze AI for Cursor: skills for launch posts and the Blaze MCP server."
+  },
+  "plugins": [
+    {
+      "name": "blaze",
+      "source": "plugins/blaze",
+      "description": "Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and Google."
+    }
+  ]
+}

@@ -18,5 +18,6 @@
     "scheduling",
     "mcp"
   ],
-  "logo": "https://raw.githubusercontent.com/almanaclabs/blaze-skill/main/plugins/blaze/.claude-plugin/icon.png"
+  "logo": ".claude-plugin/icon.png",
+  "mcpServers": ".mcp.json"
 }
