@@ -30,7 +30,7 @@ Blaze AI (`https://dfy.blaze.ai/mcp`) writes every post from the business's Bran
 
 ## What Blaze knows
 
-Blaze also remembers facts about the business, such as opening hours, and instructions the owner gave. `get_memories` lists them, each with where it came from. When one is wrong, `update_memories` corrects it in the person's words (`correct`, with each row's id and what is true instead) or forgets it (`forget`). Events can't be corrected, and safety instructions can be corrected but never forgotten.
+Blaze also remembers facts about the business, such as opening hours, and instructions the owner gave. `get_memories` lists them, each with where it came from. When the person tells you something to remember, such as "we're closed on Sundays", `update_memories` saves it (`remember`, with a topic like hours.sunday and the fact in their words), and every later chat knows it. When one is wrong, `update_memories` corrects it in the person's words (`correct`, with each row's id and what is true instead) or forgets it (`forget`). Events can't be corrected, and safety instructions can be corrected but never forgotten.
 
 ## Name and time zone
 

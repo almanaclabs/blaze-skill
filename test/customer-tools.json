@@ -212,6 +212,7 @@
     "update_memories": [
       "correct",
       "forget",
+      "remember",
       "workspace_slug"
     ],
     "update_posting_times": [
