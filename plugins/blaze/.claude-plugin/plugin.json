@@ -1,8 +1,8 @@
 {
-  "name": "blaze",
+  "name": "blaze-ai",
   "displayName": "Blaze AI",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Just launched? Blaze AI writes your first posts in your brand and schedules them to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and Google.",
   "author": {
     "name": "Blaze AI",
