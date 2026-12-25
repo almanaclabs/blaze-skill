@@ -114,7 +114,7 @@ These save to your Blaze workspace and publish nothing. Some use credits.
 - **What Blaze sends back.** Your own workspace's data: drafts, posts, replies, results and settings.
 - **Where it goes next.** When you publish, Blaze sends the post to the accounts you chose. Blaze's [privacy policy](https://www.blaze.ai/privacy-policy) covers how it stores and uses your data.
 - **Sign-in.** You sign in on Blaze's own page. Your assistant app keeps the access token and sends it only to Blaze's server.
-- **Other services' keys.** The skills never ask for a password or an API key. To import from Typefully, you enter its key in Blaze, and Blaze erases it when the import ends.
+- **Other services' keys.** The skills never ask for a password or an API key. To import from Typefully, you enter your Typefully API key on Blaze's own import page. Blaze receives that key, uses it to read your Typefully account, and erases it when the import ends.
 
 ## Support
 
