@@ -13,11 +13,15 @@ Blaze AI (`https://dfy.blaze.ai/mcp`) can bring drafts, scheduled posts and post
 2. The first call opens Blaze in the browser to sign in. The Free plan is free forever.
 3. Check `get_workspace` lists the accounts the posts are for. If one is missing, `connect_account` gives the person a link to connect it.
 
-## Import
+## From Typefully
 
-1. Start it with `import_posts`:
-   - From Typefully: `source: "typefully"` and the person's Typefully API key as `api_key`. Blaze uses the key once and erases it.
-   - From a CSV or spreadsheet: read the file yourself, then pass `source: "rows"` with one object per row in `rows`: its words, and its date, time, platform and image links when the file has them. A row without a date comes in as a draft.
+The person does this import in Blaze, because it needs their Typefully API key. Never ask for the key in the chat, and if they paste it, don't pass it to a tool.
+
+Send them to `https://dfy.blaze.ai`: open the workspace, then Integrations, then Import, and choose Typefully. Blaze asks for the key there, shows the accounts it matched, and erases the key when the import ends. Then go to "After the import".
+
+## From a CSV or spreadsheet
+
+1. Read the file yourself, then start the import with `import_posts`: pass `source: "rows"` with one object per row in `rows`: its words, and its date, time, platform and image links when the file has them. A row without a date comes in as a draft.
 2. Call `import_posts` again with the `import_id` it returned to see how it went and which accounts it matched.
 3. Once its accounts are listed and the person agrees, call it with `import_id` and `confirm: true` to copy the posts in. `accounts` maps a listed key to a different `account_id`, or to null to leave it out.
 

@@ -1,16 +1,41 @@
 {
-  "source": "almanaclabs/blaze 3d84d8369: the tools Blaze offers a customer's own assistant, with their arguments",
+  "source": "almanaclabs/blaze 8ca88abfa: the tools Blaze offers a customer's own assistant, with their arguments",
   "tools": {
+    "add_business_profile_photo": [
+      "creative_id",
+      "workspace_slug"
+    ],
     "add_media": [
       "alt_text",
+      "attached",
       "creative_id",
       "crop",
+      "edit",
       "file",
       "found_photo_id",
       "job_id",
       "name",
+      "snap",
       "url",
       "use",
+      "workspace_slug"
+    ],
+    "add_search_page": [
+      "question",
+      "undo",
+      "workspace_slug"
+    ],
+    "choose_account": [
+      "account_ids",
+      "connection_id",
+      "kind",
+      "member_approved",
+      "shown_ids",
+      "workspace_slug"
+    ],
+    "choose_plan": [
+      "months",
+      "plan",
       "workspace_slug"
     ],
     "confirm_post": [
@@ -21,18 +46,32 @@
       "workspace_slug"
     ],
     "connect_account": [
+      "inputs",
       "provider",
+      "workspace_slug"
+    ],
+    "copy_ad": [
+      "id",
+      "workspace_slug"
+    ],
+    "correct_strategy_assumption": [
+      "assumed",
+      "assumption",
+      "version",
       "workspace_slug"
     ],
     "create_post": [
       "account_id",
       "another",
+      "attached",
+      "found_photo_ids",
       "from_piece",
       "kind",
       "main_version",
       "member_approved",
       "notes",
       "parts",
+      "plan_for",
       "platform",
       "publish",
       "settings",
@@ -40,14 +79,48 @@
       "to",
       "workspace_slug"
     ],
+    "cut_video": [
+      "cancel_job_id",
+      "creative_ids",
+      "description",
+      "seconds",
+      "shape",
+      "workspace_slug"
+    ],
+    "delete_campaign": [
+      "id",
+      "undo",
+      "workspace_slug"
+    ],
     "delete_post": [
       "id",
       "undo",
       "workspace_slug"
     ],
+    "delete_workspace": [
+      "confirmation",
+      "workspace_slug"
+    ],
+    "disconnect_account": [
+      "connection_id",
+      "member_approved",
+      "workspace_slug"
+    ],
     "draft_reply": [
       "reply_id",
       "text",
+      "workspace_slug"
+    ],
+    "edit_ad": [
+      "based_on",
+      "id",
+      "operations",
+      "workspace_slug"
+    ],
+    "edit_graphic": [
+      "alt_text",
+      "changes",
+      "creative_id",
       "workspace_slug"
     ],
     "edit_photo": [
@@ -63,34 +136,104 @@
       "add_accounts",
       "based_on",
       "changes",
+      "duplicate",
       "following",
       "id",
       "main",
       "member_approved",
-      "notes",
+      "mentions",
+      "note",
+      "options",
       "plan_for",
       "platform",
       "publish",
       "ready_for_review",
       "remove_accounts",
+      "retry_media",
       "title",
       "uses",
       "workspace_slug"
     ],
+    "edit_video": [
+      "brightness",
+      "contrast",
+      "creative_id",
+      "end_seconds",
+      "fill",
+      "flip",
+      "music",
+      "music_start_seconds",
+      "mute",
+      "rotate",
+      "saturation",
+      "shape",
+      "shape_by",
+      "start_seconds",
+      "video_sound",
+      "warmth",
+      "workspace_slug"
+    ],
+    "end_plan": [
+      "ending",
+      "member_approved",
+      "workspace_slug"
+    ],
+    "engage": [
+      "action",
+      "member_approved",
+      "move",
+      "note",
+      "pick_id",
+      "text",
+      "workspace_slug"
+    ],
+    "find_accounts_to_tag": [
+      "query",
+      "workspace_slug"
+    ],
+    "find_music": [
+      "mood",
+      "query",
+      "workspace_slug"
+    ],
     "find_photos": [
+      "kind",
       "limit",
       "query",
       "shape",
       "sources",
       "workspace_slug"
     ],
+    "find_templates": [
+      "post_type",
+      "shape",
+      "words",
+      "workspace_slug"
+    ],
+    "get_ad": [
+      "id",
+      "workspace_slug"
+    ],
+    "get_ad_budget": [
+      "workspace_slug"
+    ],
     "get_brand_kit": [
       "cursor",
       "offer_id",
       "section",
+      "surface",
+      "workspace_slug"
+    ],
+    "get_business_profile": [
+      "workspace_slug"
+    ],
+    "get_first_week": [
       "workspace_slug"
     ],
     "get_growth_plan": [
+      "workspace_slug"
+    ],
+    "get_map_pack": [
       "workspace_slug"
     ],
     "get_memories": [
@@ -98,6 +241,9 @@
     ],
     "get_performance": [
       "section",
+      "workspace_slug"
+    ],
+    "get_plans": [
       "workspace_slug"
     ],
     "get_post": [
@@ -124,6 +270,9 @@
     "get_settings": [
       "workspace_slug"
     ],
+    "get_setup": [
+      "workspace_slug"
+    ],
     "get_websites": [
       "workspace_slug"
     ],
@@ -139,35 +288,81 @@
       "source",
       "workspace_slug"
     ],
+    "import_website_photos": [
+      "import_id",
+      "undo",
+      "workspace_slug"
+    ],
+    "keep_upgraded_plan": [
+      "action",
+      "member_approved",
+      "plan",
+      "workspace_slug"
+    ],
+    "list_campaign_ideas": [
+      "workspace_slug"
+    ],
+    "list_campaigns": [
+      "workspace_slug"
+    ],
     "list_ideas": [
       "workspace_slug"
     ],
     "list_posts": [
+      "from",
       "query",
       "status",
+      "to",
       "workspace_slug"
     ],
     "list_replies": [
+      "cursor",
+      "hidden_only",
       "open_only",
+      "post_id",
+      "reviews",
       "workspace_slug"
     ],
     "list_todos": [
       "hidden",
       "workspace_slug"
     ],
+    "look_at_account": [
+      "instagram",
+      "pinterest",
+      "pinterest_board",
+      "post_link",
+      "workspace_slug"
+    ],
     "make_graphic": [
       "alt_text",
       "from_creative_id",
       "html",
+      "layout",
+      "look",
       "name",
+      "preview_id",
       "shape",
+      "slots",
+      "template",
+      "workspace_slug"
+    ],
+    "make_image": [
+      "description",
+      "look",
+      "reference_ids",
+      "shape",
+      "versions",
       "workspace_slug"
     ],
     "make_video": [
       "cancel_job_id",
       "confirmed_credits",
       "creative_id",
+      "draft_id",
       "motion",
+      "platform",
+      "seconds",
       "shape",
       "workspace_slug"
     ],
@@ -176,32 +371,215 @@
       "unmark",
       "workspace_slug"
     ],
+    "match_fonts": [
+      "workspace_slug"
+    ],
+    "open_billing_portal": [
+      "workspace_slug"
+    ],
+    "pause_all_ads": [
+      "member_approved",
+      "resume",
+      "workspace_slug"
+    ],
+    "plan_ads": [
+      "request",
+      "workspace_slug"
+    ],
+    "preview_graphic": [
+      "from_creative_id",
+      "html",
+      "layout",
+      "look",
+      "shape",
+      "slots",
+      "template",
+      "workspace_slug"
+    ],
+    "propose_ad_budget": [
+      "monthly_amount",
+      "workspace_slug"
+    ],
+    "read_guide": [
+      "name",
+      "workspace_slug"
+    ],
+    "remove_account": [
+      "account_id",
+      "member_approved",
+      "workspace_slug"
+    ],
+    "remove_business_profile_photo": [
+      "creative_id",
+      "workspace_slug"
+    ],
+    "review_requests": [
+      "action",
+      "body",
+      "customers",
+      "member_approved",
+      "review_request_id",
+      "version",
+      "versions",
+      "workspace_slug"
+    ],
+    "run_ad": [
+      "confirmed",
+      "id",
+      "workspace_slug"
+    ],
+    "run_own_media": [
+      "creative_id",
+      "workspace_slug"
+    ],
+    "save_ad": [
+      "confirmed_credits",
+      "id",
+      "workspace_slug"
+    ],
+    "scan_map_pack": [
+      "searches",
+      "workspace_slug"
+    ],
+    "search_fonts": [
+      "kind",
+      "limit",
+      "query",
+      "workspace_slug"
+    ],
+    "set_ad_target": [
+      "target",
+      "workspace_slug"
+    ],
+    "skip_ad": [
+      "id",
+      "workspace_slug"
+    ],
+    "start_again": [
+      "action",
+      "keep_posts",
+      "member_approved",
+      "scan_id",
+      "use_new",
+      "website",
+      "workspace_slug"
+    ],
+    "try_openings": [
+      "id",
+      "openings",
+      "workspace_slug"
+    ],
+    "undo_business_profile_change": [
+      "change_id",
+      "workspace_slug"
+    ],
+    "undo_upgrade_posts": [
+      "workspace_slug"
+    ],
+    "undo_weekly_posts": [
+      "workspace_slug"
+    ],
     "unschedule_post": [
       "id",
       "workspace_slug"
     ],
+    "update_accounts_add_on": [
+      "member_approved",
+      "quantity",
+      "workspace_slug"
+    ],
+    "update_ads_add_on": [
+      "member_approved",
+      "on",
+      "workspace_slug"
+    ],
+    "update_approval": [
+      "asks_first",
+      "kind",
+      "workspace_slug"
+    ],
+    "update_auto_approval": [
+      "member_approved",
+      "on",
+      "scope",
+      "workspace_slug"
+    ],
     "update_brand_kit": [
+      "add_loved_posts",
       "add_offer",
       "add_rule",
+      "add_texture",
       "preferences",
+      "remove_loved_post_id",
       "remove_media_id",
       "remove_offer_id",
+      "remove_texture_id",
+      "rename_texture",
+      "reread_photos",
       "style",
+      "update_loved_post",
       "update_offer",
       "update_rules",
       "voice",
+      "workspace_slug",
+      "writing"
+    ],
+    "update_business_profile": [
+      "field",
+      "value",
+      "workspace_slug"
+    ],
+    "update_campaign": [
+      "about",
+      "action",
+      "asks_first",
+      "cadence",
+      "campaign_id",
+      "counts",
+      "days",
+      "ends_on",
+      "focus_id",
+      "how_often",
+      "idea_id",
+      "kinds",
+      "name",
+      "no_photo",
+      "offer_id",
+      "on",
+      "pillar_id",
+      "platform",
+      "platforms",
+      "signature",
+      "starts_on",
+      "workspace_slug"
+    ],
+    "update_credit_limits": [
+      "overage_on",
       "workspace_slug"
     ],
     "update_growth_plan": [
       "action",
+      "item",
+      "key",
       "member_approved",
+      "network",
       "version",
+      "workspace_slug"
+    ],
+    "update_hide_rules": [
+      "category",
+      "mode",
       "workspace_slug"
     ],
     "update_ideas": [
       "add",
+      "add_suggestions",
+      "add_suggestions_automatically",
+      "change_accounts",
       "dismiss",
+      "dismiss_suggestions",
       "forget_strategies",
+      "rename_category",
       "strategies",
       "unwatch_accounts",
       "unwatch_topics",
@@ -209,10 +587,23 @@
       "watch_topics",
       "workspace_slug"
     ],
+    "update_media": [
+      "action",
+      "image_id",
+      "note",
+      "rating",
+      "reason",
+      "workspace_slug"
+    ],
     "update_memories": [
       "correct",
       "forget",
       "remember",
+      "workspace_slug"
+    ],
+    "update_post_approver": [
+      "make_approver",
+      "user_id",
       "workspace_slug"
     ],
     "update_posting_times": [
@@ -224,6 +615,20 @@
       "field",
       "platforms",
       "value",
+      "workspace_slug"
+    ],
+    "update_replies": [
+      "action",
+      "feedback",
+      "member_approved",
+      "reply_id",
+      "reply_ids",
+      "text",
+      "workspace_slug"
+    ],
+    "update_search_autopilot": [
+      "assistants",
+      "pages_per_week",
       "workspace_slug"
     ],
     "update_search_strategy": [
@@ -238,6 +643,24 @@
       "suggestion_id",
       "workspace_slug"
     ],
+    "update_seats_add_on": [
+      "member_approved",
+      "quantity",
+      "workspace_slug"
+    ],
+    "update_strategy_rule": [
+      "rule",
+      "value",
+      "workspace_slug"
+    ],
+    "update_team": [
+      "action",
+      "email",
+      "name",
+      "role",
+      "user_id",
+      "workspace_slug"
+    ],
     "update_website": [
       "action",
       "change_id",
@@ -245,9 +668,25 @@
       "website_id",
       "workspace_slug"
     ],
+    "update_weekly_posts": [
+      "asks_first",
+      "on",
+      "workspace_slug"
+    ],
     "update_workspace": [
       "name",
       "time_zone",
+      "workspace_slug"
+    ],
+    "use_campaign_idea": [
+      "id",
+      "workspace_slug"
+    ],
+    "write_document": [
+      "action",
+      "document_id",
+      "markdown",
+      "title",
       "workspace_slug"
     ]
   }

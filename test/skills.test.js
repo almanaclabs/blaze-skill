@@ -39,3 +39,16 @@ for (const skill of skills) {
     assert.deepEqual(named.filter((n) => !names.has(n)), []);
   });
 }
+
+test("the plugin README describes every tool Blaze offers, and no others", () => {
+  const readme = readFileSync(new URL("plugins/blaze/README.md", root), "utf8");
+  const named = new Set([...readme.matchAll(/`([a-z]+(?:_[a-z]+)+|engage)`/g)].map((m) => m[1]));
+
+  assert.deepEqual([...named].sort(), Object.keys(tools).sort());
+});
+
+test("no skill asks for another service's API key", () => {
+  for (const skill of skills) {
+    assert.doesNotMatch(readFileSync(new URL(`${skill}/SKILL.md`, skillsDir), "utf8"), /`api_key`/, skill);
+  }
+});
